@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174953-764C-MayerKnillInfidelityScaling",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H=\\mathbb{C}^d$ with $d\\ge 2$, and fix a finite indexed family $S=(\\psi_k)_{k=1}^N$ of unit vectors spanning $H$. Assume that the graph on the indices with edges given by $\\langle\\psi_i,\\psi_j\\rangle\\ne 0$ is connected. Write $P_k=\\lvert\\psi_k\\rangle\\langle\\psi_k\\rvert$ and\n$$\n\\mathcal{A}_S=\\{A\\in\\operatorname{End}_{\\mathbb{C}}(H): (I-P_k)A\\psi_k=0\\text{ for every }k\\}.\n$$\nThus $\\mathcal{A}_S$ consists of all complex linear operators preserving each tested line.\n\nFor a completely positive trace-preserving map $\\Phi$ on the matrices on $H$, set $F(\\Phi)=\\langle\\Omega,\\chi_\\Phi\\Omega\\rangle$, where $\\Omega=d^{-1/2}\\sum_{j=1}^d e_j\\otimes e_j$ and $\\chi_\\Phi=(\\mathrm{id}\\otimes\\Phi)(\\lvert\\Omega\\rangle\\langle\\Omega\\rvert)$ is the normalized Choi matrix. When the same upper error bound $\\epsilon$ applies to every input, define\n$$\nf_S(\\epsilon)=1-\\inf\\{F(\\Phi):\\Phi\\text{ is CPTP and }\\langle\\psi_k,\\Phi(P_k)\\psi_k\\rangle\\ge 1-\\epsilon\\text{ for every }k\\}.\n$$\nProve the following classification as $\\epsilon\\downarrow 0$.\n$$\n\\begin{aligned}\n\\mathcal{A}_S=\\mathbb{C}I &\\iff f_S(\\epsilon)=\\Theta(\\epsilon),\\\\\n\\mathcal{A}_S\\ne\\mathbb{C}I &\\iff f_S(\\epsilon)=\\Theta(\\sqrt{\\epsilon}).\n\\end{aligned}\n$$\nHere $f_S(\\epsilon)=\\Theta(g(\\epsilon))$ means that there are $c,C,\\delta>0$ such that $c\\,g(\\epsilon)\\le f_S(\\epsilon)\\le C\\,g(\\epsilon)$ whenever $0<\\epsilon<\\delta$. The constants may depend on the fixed family $S$.",
+          "title": "Mayer–Knill question on the transition in quantum process infidelity",
+          "value": "The classification determines the worst-case rate from the linear operators preserving the tested lines. It distinguishes when small survival errors enforce linear control of the process infidelity and when the square-root rate is sharp."
+        },
+        "zh": {
+          "statement": "令 $H=\\mathbb{C}^d$，其中 $d\\ge 2$。固定由单位向量组成、张成 $H$ 的有限带指标族 $S=(\\psi_k)_{k=1}^N$。假设以指标为顶点、以内积 $\\langle\\psi_i,\\psi_j\\rangle\\ne 0$ 为邻接条件的图连通。记 $P_k=\\lvert\\psi_k\\rangle\\langle\\psi_k\\rvert$，并令\n$$\n\\mathcal{A}_S=\\{A\\in\\operatorname{End}_{\\mathbb{C}}(H): (I-P_k)A\\psi_k=0\\ \\text{对每个 }k\\text{ 成立}\\}.\n$$\n因此 $\\mathcal{A}_S$ 由保持每条受测直线的所有复线性算子组成。\n\n对作用于 $H$ 上矩阵的完全正且保迹映射 $\\Phi$，令 $F(\\Phi)=\\langle\\Omega,\\chi_\\Phi\\Omega\\rangle$，其中 $\\Omega=d^{-1/2}\\sum_{j=1}^d e_j\\otimes e_j$，$\\chi_\\Phi=(\\mathrm{id}\\otimes\\Phi)(\\lvert\\Omega\\rangle\\langle\\Omega\\rvert)$ 为归一化 Choi 矩阵。当每个输入态共用误差上界 $\\epsilon$ 时，定义\n$$\nf_S(\\epsilon)=1-\\inf\\{F(\\Phi):\\Phi\\text{ 完全正且保迹，且对每个 }k,\\ \\langle\\psi_k,\\Phi(P_k)\\psi_k\\rangle\\ge 1-\\epsilon\\}.\n$$\n证明当 $\\epsilon\\downarrow 0$ 时成立以下分类。\n$$\n\\begin{aligned}\n\\mathcal{A}_S=\\mathbb{C}I &\\iff f_S(\\epsilon)=\\Theta(\\epsilon),\\\\\n\\mathcal{A}_S\\ne\\mathbb{C}I &\\iff f_S(\\epsilon)=\\Theta(\\sqrt{\\epsilon}).\n\\end{aligned}\n$$\n这里 $f_S(\\epsilon)=\\Theta(g(\\epsilon))$ 的含义是存在 $c,C,\\delta>0$，使每个满足 $0<\\epsilon<\\delta$ 的 $\\epsilon$ 都满足 $c\\,g(\\epsilon)\\le f_S(\\epsilon)\\le C\\,g(\\epsilon)$。这些常数可依赖于固定的输入态族 $S$。",
+          "title": "Mayer–Knill 量子过程不保真度的缩放转变问题",
+          "value": "这一分类通过保持受测直线的线性算子判定最坏情况的渐近阶。它刻画了何时输入态的小误差能线性控制过程不保真度，以及何时平方根阶已是最优。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Karl Mayer",
+          "Emanuel Knill"
+        ],
+        "locator": "§ VI, p. 4, the paragraph beginning “A few comments are in order” and continuing into the right column after Theorem 2. Restated in § IX, p. 7, as the question about the vanishing square-root term.",
+        "path": "README.md",
+        "prior_credit": "Mayer and Knill give a general square-root bound in Theorem 2 and establish linear behavior for symmetric POVM inputs at small equal errors in § VII. The pinned TrureTuring theorem proves both biconditionals for every fixed unit, spanning and nonorthogonally connected family in dimension at least two.",
+        "revision": "59266f69343ab33967fa9feb21e289f54d01373c",
+        "sha256": "2b9a736f86e70905be444b226f97dc45444c621301e242501359bd1a15bf8f13"
+      },
+      "state": "preparing",
+      "target_digest": "c752e5406bc8a1ae72ab08972125baf06b24461c3ad65b3a4c59aec7b4d450e8"
+    }
+  }
 }
