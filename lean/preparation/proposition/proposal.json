@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H=\\mathbb{C}^d$ with $d\\ge 2$, and fix a finite indexed family $S=(\\psi_k)_{k=1}^N$ of unit vectors spanning $H$. Assume that the graph on the indices with edges given by $\\langle\\psi_i,\\psi_j\\rangle\\ne 0$ is connected. Write $P_k=\\lvert\\psi_k\\rangle\\langle\\psi_k\\rvert$ and",
+      "id": "ambient-indexed-unit-family",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d N : ℕ) (ψ : Fin N → Fin d → ℂ),\n    2 ≤ d → MayerKnillScaling.unitInputs ψ → MayerKnillScaling.spanningInputs ψ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dimension is finite with $d\\ge 2$. The indexed inputs are unit vectors, span $\\mathbb{C}^d$, and have connected nonorthogonality graph. Each survival infidelity is bounded above by the same $\\epsilon$, and the worst process infidelity is taken over all CPTP maps with those bounds.",
+      "id": "complex-span",
+      "lean_fragment": "def MayerKnillScaling.spanningInputs {d N : ℕ} (ψ : Fin N → Fin d → ℂ) : Prop :=\n  Submodule.span ℂ (Set.range ψ) = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H=\\mathbb{C}^d$ with $d\\ge 2$, and fix a finite indexed family $S=(\\psi_k)_{k=1}^N$ of unit vectors spanning $H$. Assume that the graph on the indices with edges given by $\\langle\\psi_i,\\psi_j\\rangle\\ne 0$ is connected. Write $P_k=\\lvert\\psi_k\\rangle\\langle\\psi_k\\rvert$ and",
+      "id": "connected-overlap",
+      "lean_fragment": "def MayerKnillScaling.connectedInputs {d N : ℕ} (ψ : Fin N → Fin d → ℂ) : Prop :=\n  ∀ i j, Relation.EqvGen (fun a b => star (ψ a) ⬝ᵥ ψ b ≠ 0) i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H=\\mathbb{C}^d$ with $d\\ge 2$, and fix a finite indexed family $S=(\\psi_k)_{k=1}^N$ of unit vectors spanning $H$. Assume that the graph on the indices with edges given by $\\langle\\psi_i,\\psi_j\\rangle\\ne 0$ is connected. Write $P_k=\\lvert\\psi_k\\rangle\\langle\\psi_k\\rvert$ and",
+      "id": "rank-one-projection",
+      "lean_fragment": "noncomputable def MayerKnillScaling.projector {d : ℕ} (v : Fin d → ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  Matrix.vecMulVec v (star v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a completely positive trace-preserving map $\\Phi$ on the matrices on $H$, set $F(\\Phi)=\\langle\\Omega,\\chi_\\Phi\\Omega\\rangle$, where $\\Omega=d^{-1/2}\\sum_{j=1}^d e_j\\otimes e_j$ and $\\chi_\\Phi=(\\mathrm{id}\\otimes\\Phi)(\\lvert\\Omega\\rangle\\langle\\Omega\\rvert)$ is the normalized Choi matrix. When the same upper error bound $\\epsilon$ applies to every input, define\n$$\nf_S(\\epsilon)=1-\\inf\\{F(\\Phi):\\Phi\\text{ is CPTP and }\\langle\\psi_k,\\Phi(P_k)\\psi_k\\rangle\\ge 1-\\epsilon\\text{ for every }k\\}.\n$$",
+      "id": "cptp-survival-admissibility",
+      "lean_fragment": "noncomputable def MayerKnillScaling.survivalFidelity {d : ℕ}\n    (Φ : MayerKnillScaling.MatrixMap d) (v : Fin d → ℂ) : ℝ :=\n  (star v ⬝ᵥ (Φ (MayerKnillScaling.projector v) *ᵥ v)).re\n\ndef MayerKnillScaling.admissibleAt {d N : ℕ} (ψ : Fin N → Fin d → ℂ)\n    (ε : ℝ) (Φ : MayerKnillScaling.MatrixMap d) : Prop :=\n  MayerKnillScaling.isCPTP Φ ∧\n    ∀ k, 1 - ε ≤ MayerKnillScaling.survivalFidelity Φ (ψ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a completely positive trace-preserving map $\\Phi$ on the matrices on $H$, set $F(\\Phi)=\\langle\\Omega,\\chi_\\Phi\\Omega\\rangle$, where $\\Omega=d^{-1/2}\\sum_{j=1}^d e_j\\otimes e_j$ and $\\chi_\\Phi=(\\mathrm{id}\\otimes\\Phi)(\\lvert\\Omega\\rangle\\langle\\Omega\\rvert)$ is the normalized Choi matrix. When the same upper error bound $\\epsilon$ applies to every input, define",
+      "id": "normalized-process-fidelity",
+      "lean_fragment": "/-- Unnormalized Choi matrix in output-first coordinates. -/\nnoncomputable def MayerKnillScaling.choiMatrix {d : ℕ} (Φ : MayerKnillScaling.MatrixMap d) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  fun (a, i) (b, j) => Φ (Matrix.single i j 1) a b\n\nnoncomputable def MayerKnillScaling.entangledVector (d : ℕ) (ij : Fin d × Fin d) : ℂ :=\n  if ij.1 = ij.2 then (((Real.sqrt d)⁻¹ : ℝ) : ℂ) else 0\n\nnoncomputable def MayerKnillScaling.processFidelity {d : ℕ}\n    (Φ : MayerKnillScaling.MatrixMap d) : ℝ :=\n  let Ω := MayerKnillScaling.entangledVector d\n  (star Ω ⬝ᵥ (MayerKnillScaling.choiMatrix Φ *ᵥ Ω)).re / d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf_S(\\epsilon)=1-\\inf\\{F(\\Phi):\\Phi\\text{ is CPTP and }\\langle\\psi_k,\\Phi(P_k)\\psi_k\\rangle\\ge 1-\\epsilon\\text{ for every }k\\}.\n$$",
+      "id": "worst-infidelity",
+      "lean_fragment": "noncomputable def MayerKnillScaling.worstInfidelity {d N : ℕ}\n    (ψ : Fin N → Fin d → ℂ) (ε : ℝ) : ℝ :=\n  1 - sInf {x : ℝ | ∃ Φ, MayerKnillScaling.admissibleAt ψ ε Φ ∧\n    x = MayerKnillScaling.processFidelity Φ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal{A}_S=\\{A\\in\\operatorname{End}_{\\mathbb{C}}(H): (I-P_k)A\\psi_k=0\\text{ for every }k\\}.\n$$\nThus $\\mathcal{A}_S$ consists of all complex linear operators preserving each tested line.",
+      "id": "line-preservation-and-scalarity",
+      "lean_fragment": "def MayerKnillScaling.obstructionSpace {d N : ℕ} (ψ : Fin N → Fin d → ℂ) :\n    Set (Matrix (Fin d) (Fin d) ℂ) :=\n  {A | ∀ k, (1 - MayerKnillScaling.projector (ψ k)) *ᵥ (A *ᵥ ψ k) = 0}\n\ndef MayerKnillScaling.scalarObstruction {d N : ℕ} (ψ : Fin N → Fin d → ℂ) : Prop :=\n  ∀ A, A ∈ MayerKnillScaling.obstructionSpace ψ →\n    ∃ z : ℂ, A = z • (1 : Matrix (Fin d) (Fin d) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $f_S(\\epsilon)=\\Theta(g(\\epsilon))$ means that there are $c,C,\\delta>0$ such that $c\\,g(\\epsilon)\\le f_S(\\epsilon)\\le C\\,g(\\epsilon)$ whenever $0<\\epsilon<\\delta$. The constants may depend on the fixed family $S$.",
+      "id": "two-sided-local-rate",
+      "lean_fragment": "def MayerKnillScaling.hasRate {d N : ℕ} (ψ : Fin N → Fin d → ℂ)\n    (scale : ℝ → ℝ) : Prop :=\n  ∃ c C δ : ℝ, 0 < c ∧ 0 < C ∧ 0 < δ ∧\n    ∀ ε : ℝ, 0 < ε → ε < δ →\n      c * scale ε ≤ MayerKnillScaling.worstInfidelity ψ ε ∧\n      MayerKnillScaling.worstInfidelity ψ ε ≤ C * scale ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal{A}_S=\\mathbb{C}I &\\iff f_S(\\epsilon)=\\Theta(\\epsilon),\\\\",
+      "id": "linear-exactly-scalar",
+      "lean_fragment": "      (MayerKnillScaling.scalarObstruction ψ ↔ MayerKnillScaling.hasRate ψ id) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal{A}_S\\ne\\mathbb{C}I &\\iff f_S(\\epsilon)=\\Theta(\\sqrt{\\epsilon}).",
+      "id": "square-root-exactly-nonscalar",
+      "lean_fragment": "      (¬ MayerKnillScaling.scalarObstruction ψ ↔ MayerKnillScaling.hasRate ψ Real.sqrt)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-59266f69343ab33967fa9feb21e289f54d01373c",
+  "reading": {
+    "en": {
+      "contribution": "The registered claim gives both directions of the linear versus square-root rate classification at a common positive error bound, in terms of operators preserving the tested lines.",
+      "credit": "Karl Mayer and Emanuel Knill posed the transition question in Sections VI and IX in 2018 and obtained general and special-case bounds. The pinned TrureTuring declaration supplies the full fixed-family criterion.",
+      "motivation": "For fixed spanning and nonorthogonally connected probes, the process-loss bound in Theorem 2 is of square-root order. Mayer and Knill ask which input property makes that order vanish.",
+      "statement": "Let $H=\\mathbb{C}^d$ with $d\\ge 2$, and fix a finite indexed family $S=(\\psi_k)_{k=1}^N$ of unit vectors spanning $H$. Assume that the graph on the indices with edges given by $\\langle\\psi_i,\\psi_j\\rangle\\ne 0$ is connected. Write $P_k=\\lvert\\psi_k\\rangle\\langle\\psi_k\\rvert$ and\n$$\n\\mathcal{A}_S=\\{A\\in\\operatorname{End}_{\\mathbb{C}}(H): (I-P_k)A\\psi_k=0\\text{ for every }k\\}.\n$$\nThus $\\mathcal{A}_S$ consists of all complex linear operators preserving each tested line.\n\nFor a completely positive trace-preserving map $\\Phi$ on the matrices on $H$, set $F(\\Phi)=\\langle\\Omega,\\chi_\\Phi\\Omega\\rangle$, where $\\Omega=d^{-1/2}\\sum_{j=1}^d e_j\\otimes e_j$ and $\\chi_\\Phi=(\\mathrm{id}\\otimes\\Phi)(\\lvert\\Omega\\rangle\\langle\\Omega\\rvert)$ is the normalized Choi matrix. When the same upper error bound $\\epsilon$ applies to every input, define\n$$\nf_S(\\epsilon)=1-\\inf\\{F(\\Phi):\\Phi\\text{ is CPTP and }\\langle\\psi_k,\\Phi(P_k)\\psi_k\\rangle\\ge 1-\\epsilon\\text{ for every }k\\}.\n$$\nProve the following classification as $\\epsilon\\downarrow 0$.\n$$\n\\begin{aligned}\n\\mathcal{A}_S=\\mathbb{C}I &\\iff f_S(\\epsilon)=\\Theta(\\epsilon),\\\\\n\\mathcal{A}_S\\ne\\mathbb{C}I &\\iff f_S(\\epsilon)=\\Theta(\\sqrt{\\epsilon}).\n\\end{aligned}\n$$\nHere $f_S(\\epsilon)=\\Theta(g(\\epsilon))$ means that there are $c,C,\\delta>0$ such that $c\\,g(\\epsilon)\\le f_S(\\epsilon)\\le C\\,g(\\epsilon)$ whenever $0<\\epsilon<\\delta$. The constants may depend on the fixed family $S$.",
+      "title": "Mayer–Knill question on the transition in quantum process infidelity"
+    },
+    "zh": {
+      "contribution": "冻结命题用保持每条受测直线的复线性算子刻画最坏过程不保真度的渐近阶，并在线性与平方根两种情形中各给出充分必要条件。",
+      "credit": "Karl Mayer 和 Emanuel Knill 于 2018 年在第 VI、IX 节提出转变问题，给出一般界和特例。固定提交中的 TrureTuring 声明确立了固定输入态族的完整分类。",
+      "motivation": "固定张成空间且非正交图连通的输入态族。定理 2 给出平方根阶上界，Mayer 和 Knill 询问何种输入态性质会使这一阶消失。",
+      "statement": "令 $H=\\mathbb{C}^d$，其中 $d\\ge 2$。固定由单位向量组成、张成 $H$ 的有限带指标族 $S=(\\psi_k)_{k=1}^N$。假设以指标为顶点、以内积 $\\langle\\psi_i,\\psi_j\\rangle\\ne 0$ 为邻接条件的图连通。记 $P_k=\\lvert\\psi_k\\rangle\\langle\\psi_k\\rvert$，并令\n$$\n\\mathcal{A}_S=\\{A\\in\\operatorname{End}_{\\mathbb{C}}(H): (I-P_k)A\\psi_k=0\\ \\text{对每个 }k\\text{ 成立}\\}.\n$$\n因此 $\\mathcal{A}_S$ 由保持每条受测直线的所有复线性算子组成。\n\n对作用于 $H$ 上矩阵的完全正且保迹映射 $\\Phi$，令 $F(\\Phi)=\\langle\\Omega,\\chi_\\Phi\\Omega\\rangle$，其中 $\\Omega=d^{-1/2}\\sum_{j=1}^d e_j\\otimes e_j$，$\\chi_\\Phi=(\\mathrm{id}\\otimes\\Phi)(\\lvert\\Omega\\rangle\\langle\\Omega\\rvert)$ 为归一化 Choi 矩阵。当每个输入态共用误差上界 $\\epsilon$ 时，定义\n$$\nf_S(\\epsilon)=1-\\inf\\{F(\\Phi):\\Phi\\text{ 完全正且保迹，且对每个 }k,\\ \\langle\\psi_k,\\Phi(P_k)\\psi_k\\rangle\\ge 1-\\epsilon\\}.\n$$\n证明当 $\\epsilon\\downarrow 0$ 时成立以下分类。\n$$\n\\begin{aligned}\n\\mathcal{A}_S=\\mathbb{C}I &\\iff f_S(\\epsilon)=\\Theta(\\epsilon),\\\\\n\\mathcal{A}_S\\ne\\mathbb{C}I &\\iff f_S(\\epsilon)=\\Theta(\\sqrt{\\epsilon}).\n\\end{aligned}\n$$\n这里 $f_S(\\epsilon)=\\Theta(g(\\epsilon))$ 的含义是存在 $c,C,\\delta>0$，使每个满足 $0<\\epsilon<\\delta$ 的 $\\epsilon$ 都满足 $c\\,g(\\epsilon)\\le f_S(\\epsilon)\\le C\\,g(\\epsilon)$。这些常数可依赖于固定的输入态族 $S$。",
+      "title": "Mayer–Knill 量子过程不保真度的缩放转变问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174953-764C-MayerKnillInfidelityScaling",
+  "review_scope": {
+    "boundary_cases": "The classification takes the right-hand limit. At zero error the spanning and connectedness hypotheses force perfect process fidelity by Theorem 1. The dimension bound excludes the trivial one-dimensional channel regime.",
+    "correspondence": {
+      "conclusion": "The obstruction space is scalar exactly at the two-sided linear rate. It contains a nonscalar member exactly at the two-sided square-root rate.",
+      "correspondence": "The formal projection and survival inequality express the same input losses. The tensor swap and division by d identify the formal Choi overlap with Eq. (3), and sInf captures the authors’ attained minimum.",
+      "definitions": "Sections II–III fix rank-one pure states, normalized Choi process fidelity and feasible CPTP maps. Sections V–VI supply the indexed overlap graph and spanning regime. The archive fixes the line-preservation criterion.",
+      "hypotheses": "Every finite family consists of unit vectors spanning the finite complex space with connected nonorthogonality graph. The claim adopts the nontrivial dimension bound and the common-error diagonal.",
+      "reviewer": "site-review-Dt6ma8iy8S1FQNxxENZO9QTAb0xMqJop9NG2j8XV1jc",
+      "scope": "The claim answers the fixed-family equal-upper-bound transition question. The original arbitrary-error optimization, sharp constants and input-design problems have independent source coordinates.",
+      "source_statement": "The transition paragraph following Theorem 2 in Section VI on page 4 is restated as the vanishing-square-root-term question in Section IX on page 7 of arXiv:1805.04491v1."
+    },
+    "dependencies": "The frozen target imports Mathlib. The paper’s finite-dimensional Choi representation and compact feasible set identify the objective. The pinned TrureTuring result states both biconditionals for the corresponding fixed family.",
+    "domains": "Natural d and N, complex coordinate vectors and linear matrix maps, positivity at all finite ancillary sizes, and real errors, fidelities and comparison constants.",
+    "nonvacuity": "The identity channel satisfies all survival constraints for nonnegative ε and normalized Choi overlaps are nonnegative. A nonorthogonal basis gives nonscalar obstructions, while a basis plus a unit equal-superposition probe gives scalar obstruction.",
+    "preparer": "site-publication-59266f69343ab33967fa9feb21e289f54d01373c",
+    "reviewer": "site-review-Dt6ma8iy8S1FQNxxENZO9QTAb0xMqJop9NG2j8XV1jc",
+    "source_sha256": "2b9a736f86e70905be444b226f97dc45444c621301e242501359bd1a15bf8f13",
+    "target_digest": "c752e5406bc8a1ae72ab08972125baf06b24461c3ad65b3a4c59aec7b4d450e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Karl Mayer",
+      "Emanuel Knill"
+    ],
+    "locator": "§ VI, p. 4, the paragraph beginning “A few comments are in order” and continuing into the right column after Theorem 2. Restated in § IX, p. 7, as the question about the vanishing square-root term.",
+    "path": "README.md",
+    "prior_credit": "Mayer and Knill give a general square-root bound in Theorem 2 and establish linear behavior for symmetric POVM inputs at small equal errors in § VII. The pinned TrureTuring theorem proves both biconditionals for every fixed unit, spanning and nonorthogonally connected family in dimension at least two.",
+    "revision": "59266f69343ab33967fa9feb21e289f54d01373c",
+    "sha256": "2b9a736f86e70905be444b226f97dc45444c621301e242501359bd1a15bf8f13"
+  },
+  "source_digest": "2b9a736f86e70905be444b226f97dc45444c621301e242501359bd1a15bf8f13",
+  "sources": {
+    "README.md": {
+      "sha256": "2b9a736f86e70905be444b226f97dc45444c621301e242501359bd1a15bf8f13"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\nabbrev MayerKnillScaling.MatrixMap (d : ℕ) :=\n  Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ\n\n/-- Amplification of the process by the identity on an n-dimensional ancilla. -/\nnoncomputable def MayerKnillScaling.amplify {d : ℕ}\n    (Φ : MayerKnillScaling.MatrixMap d) (n : ℕ) :\n    Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ →ₗ[ℂ]\n      Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ :=\n  let basis := Module.Basis.tensorProduct\n    (Matrix.stdBasis ℂ (Fin d) (Fin d)) (Matrix.stdBasis ℂ (Fin n) (Fin n))\n  let transfer := LinearMap.toMatrix basis basis\n    (TensorProduct.map Φ (LinearMap.id : MayerKnillScaling.MatrixMap n))\n  let index := Equiv.prodProdProdComm (Fin d) (Fin d) (Fin n) (Fin n)\n  let combinedBasis := Matrix.stdBasis ℂ (Fin d × Fin n) (Fin d × Fin n)\n  Matrix.toLin combinedBasis combinedBasis (Matrix.reindex index index transfer)\n\ndef MayerKnillScaling.isCPTP {d : ℕ} (Φ : MayerKnillScaling.MatrixMap d) : Prop :=\n  (∀ (n : ℕ) ⦃X : Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ⦄,\n    X.PosSemidef → (MayerKnillScaling.amplify Φ n X).PosSemidef) ∧\n  ∀ X, Matrix.trace (Φ X) = Matrix.trace X\n\ndef MayerKnillScaling.unitInputs {d N : ℕ} (ψ : Fin N → Fin d → ℂ) : Prop :=\n  ∀ k, star (ψ k) ⬝ᵥ ψ k = 1\n\ndef MayerKnillScaling.spanningInputs {d N : ℕ} (ψ : Fin N → Fin d → ℂ) : Prop :=\n  Submodule.span ℂ (Set.range ψ) = ⊤\n\ndef MayerKnillScaling.connectedInputs {d N : ℕ} (ψ : Fin N → Fin d → ℂ) : Prop :=\n  ∀ i j, Relation.EqvGen (fun a b => star (ψ a) ⬝ᵥ ψ b ≠ 0) i j\n\nnoncomputable def MayerKnillScaling.projector {d : ℕ} (v : Fin d → ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  Matrix.vecMulVec v (star v)\n\nnoncomputable def MayerKnillScaling.survivalFidelity {d : ℕ}\n    (Φ : MayerKnillScaling.MatrixMap d) (v : Fin d → ℂ) : ℝ :=\n  (star v ⬝ᵥ (Φ (MayerKnillScaling.projector v) *ᵥ v)).re\n\ndef MayerKnillScaling.admissibleAt {d N : ℕ} (ψ : Fin N → Fin d → ℂ)\n    (ε : ℝ) (Φ : MayerKnillScaling.MatrixMap d) : Prop :=\n  MayerKnillScaling.isCPTP Φ ∧\n    ∀ k, 1 - ε ≤ MayerKnillScaling.survivalFidelity Φ (ψ k)\n\n/-- Unnormalized Choi matrix in output-first coordinates. -/\nnoncomputable def MayerKnillScaling.choiMatrix {d : ℕ} (Φ : MayerKnillScaling.MatrixMap d) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  fun (a, i) (b, j) => Φ (Matrix.single i j 1) a b\n\nnoncomputable def MayerKnillScaling.entangledVector (d : ℕ) (ij : Fin d × Fin d) : ℂ :=\n  if ij.1 = ij.2 then (((Real.sqrt d)⁻¹ : ℝ) : ℂ) else 0\n\nnoncomputable def MayerKnillScaling.processFidelity {d : ℕ}\n    (Φ : MayerKnillScaling.MatrixMap d) : ℝ :=\n  let Ω := MayerKnillScaling.entangledVector d\n  (star Ω ⬝ᵥ (MayerKnillScaling.choiMatrix Φ *ᵥ Ω)).re / d\n\nnoncomputable def MayerKnillScaling.worstInfidelity {d N : ℕ}\n    (ψ : Fin N → Fin d → ℂ) (ε : ℝ) : ℝ :=\n  1 - sInf {x : ℝ | ∃ Φ, MayerKnillScaling.admissibleAt ψ ε Φ ∧\n    x = MayerKnillScaling.processFidelity Φ}\n\ndef MayerKnillScaling.obstructionSpace {d N : ℕ} (ψ : Fin N → Fin d → ℂ) :\n    Set (Matrix (Fin d) (Fin d) ℂ) :=\n  {A | ∀ k, (1 - MayerKnillScaling.projector (ψ k)) *ᵥ (A *ᵥ ψ k) = 0}\n\ndef MayerKnillScaling.scalarObstruction {d N : ℕ} (ψ : Fin N → Fin d → ℂ) : Prop :=\n  ∀ A, A ∈ MayerKnillScaling.obstructionSpace ψ →\n    ∃ z : ℂ, A = z • (1 : Matrix (Fin d) (Fin d) ℂ)\n\ndef MayerKnillScaling.hasRate {d N : ℕ} (ψ : Fin N → Fin d → ℂ)\n    (scale : ℝ → ℝ) : Prop :=\n  ∃ c C δ : ℝ, 0 < c ∧ 0 < C ∧ 0 < δ ∧\n    ∀ ε : ℝ, 0 < ε → ε < δ →\n      c * scale ε ≤ MayerKnillScaling.worstInfidelity ψ ε ∧\n      MayerKnillScaling.worstInfidelity ψ ε ≤ C * scale ε\n\n/-- The equal-error process-infidelity transition in Mayer and Knill, arXiv:1805.04491v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d N : ℕ) (ψ : Fin N → Fin d → ℂ),\n    2 ≤ d → MayerKnillScaling.unitInputs ψ → MayerKnillScaling.spanningInputs ψ →\n      MayerKnillScaling.connectedInputs ψ →\n      (MayerKnillScaling.scalarObstruction ψ ↔ MayerKnillScaling.hasRate ψ id) ∧\n      (¬ MayerKnillScaling.scalarObstruction ψ ↔ MayerKnillScaling.hasRate ψ Real.sqrt)\n",
+    "state": "preparing",
+    "target_digest": "c752e5406bc8a1ae72ab08972125baf06b24461c3ad65b3a4c59aec7b4d450e8"
+  },
+  "target_id": "proposition"
+}
