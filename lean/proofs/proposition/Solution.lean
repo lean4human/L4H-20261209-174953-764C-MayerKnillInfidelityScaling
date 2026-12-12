@@ -2,5 +2,6 @@
 import Target
 import D5.S3.Quantum.QuantumChannels.MayerKnillInfidelityScalingTransition
 
+set_option maxRecDepth 4096 in
 theorem wishpool_solution : wishpool_target_prop := by
   with_unfolding_all exact D5.S3.Quantum.QuantumChannels.MayerKnillInfidelityScalingTransition.result
